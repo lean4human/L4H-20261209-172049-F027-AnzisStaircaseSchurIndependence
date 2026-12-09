@@ -9,5 +9,38 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172049-F027-AnzisStaircaseSchurIndependence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove Conjecture 8.7 in its finite counting form. For every finite field $F$ of cardinality $q$, every positive integer $N$, and every pair $Z\\subseteq S\\subseteq\\{1,\\ldots,N\\}$ with all indices in $S$ of the same parity, prove\n\n$$\n\\#\\bigl\\{h\\in F^{2N-1}:\\ \\forall k\\in S,\\ J_k(h)=0\\iff k\\in Z\\bigr\\}\n=q^{2N-1-|S|}(q-1)^{|S|-|Z|}.\n$$\n\nWith a uniform choice of the common tuple $h$, the formula is equivalent to joint probability $(1/q)^{|Z|}(1-1/q)^{|S|-|Z|}$ for the indicated zero and nonzero events. Thus the odd-indexed family and the even-indexed family each consist of mutually independent vanishing events.",
+          "title": "Anzis et al. Conjecture 8.7 on the mutual independence of staircase Schur vanishing",
+          "value": "The count determines the full joint law of the zero indicators for a finite selection of staircase sizes within either parity over every finite field."
+        },
+        "zh": {
+          "statement": "证明猜想 8.7 的有限计数形式。对任意基数为 $q$ 的有限域 $F$、任意正整数 $N$ 以及任意满足 $Z\\subseteq S\\subseteq\\{1,\\ldots,N\\}$ 的集合 $Z,S$，若 $S$ 中的指标奇偶性相同，则证明\n\n$$\n\\#\\bigl\\{h\\in F^{2N-1}:\\ \\forall k\\in S,\\ J_k(h)=0\\iff k\\in Z\\bigr\\}\n=q^{2N-1-|S|}(q-1)^{|S|-|Z|}.\n$$\n\n在共享元组 $h$ 上均匀抽样时，等式等价于所规定零值和非零事件的联合概率为 $(1/q)^{|Z|}(1-1/q)^{|S|-|Z|}$。因此，在奇数指标族和偶数指标族中，各族的零值事件分别相互独立。",
+          "title": "Anzis 等人的猜想 8.7：阶梯分拆 Schur 函数零值事件的相互独立性",
+          "value": "该计数确定了任意有限域上任意同奇偶性阶梯分拆有限选集的零值指示变量的联合分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ben Anzis",
+          "Shuli Chen",
+          "Yibo Gao",
+          "Jesse Kim",
+          "Zhaoqi Li",
+          "Rebecca Patrias"
+        ],
+        "locator": "§8.2, Conjecture 8.7, printed and PDF p. 32. Staircase notation is on p. 31, and the specialization and Jacobi–Trudi identity are in §2, Theorem 2.2 and the paragraph immediately following it, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Anzis, Chen, Gao, Kim, Li, and Patrias pose Conjecture 8.7 after proving the marginal (Theorem 6.5) and independence for pairs of sizes two apart (Corollary 8.5). The cited fixed TrureTuring declaration proves the exact joint pattern count for every finite selection within either parity.",
+        "revision": "1fa827592e9dbcfeb2afc97445ff286f472bd6ec",
+        "sha256": "b4b40e030c56e494783b3eed2fa471110eab17cc057fee865af594235768e3b6"
+      },
+      "state": "preparing",
+      "target_digest": "548a8cfd6342aff21c785db501762c4c06fdf10f3d8aa32909d821cbe678769b"
+    }
+  }
 }
