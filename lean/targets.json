@@ -24,6 +24,30 @@
           "value": "该计数确定了任意有限域上任意同奇偶性阶梯分拆有限选集的零值指示变量的联合分布。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty selection and both extreme choices of Z are included. At N equal to one, the odd singleton uses J₁(h)=h₁. The exponent subtractions have ordered operands by the subset and range conditions.",
+        "correspondence": {
+          "conclusion": "For all such choices the number of tuples whose determinants vanish exactly on Z within S is q^(2N−1−|S|) times (q−1)^(|S|−|Z|).",
+          "correspondence": "The one-based Jacobi–Trudi entry index k+1−2i+j becomes k−2i+j in Lean. Dividing the count by q^(2N−1) gives the product of the marginals for all zero and nonzero events. Theorem 6.5 yields the reverse implication from mutual independence to this exact count.",
+          "definitions": "Use the staircase of length k and the Jacobi–Trudi determinant on the images of the complete homogeneous generators from one shared tuple. Positive indices use the sampled values, index zero gives one, and negative indices give zero.",
+          "hypotheses": "Take any finite field, positive N, and Z contained in S. Every k in S is positive, at most N, and of the chosen parity. Every finite family of one parity fits in such a prefix.",
+          "reviewer": "site-review-oivX63oVt5rtcDSeOiJKQC1scCatNsxj6cXAktNxEMo",
+          "scope": "The target covers every finite subfamily of either parity of ordinary staircases. The paper contributes the conjecture, marginal and partial independence results, and the fixed TrureTuring declaration contributes the general counting proof.",
+          "source_statement": "In arXiv:1611.00216v1, §8.2, page 32, Conjecture 8.7 asserts set-wise independence for the odd staircase family and for the even staircase family. Section 8 and the preceding results concern Schur vanishing events."
+        },
+        "dependencies": "Definition 2.1, Theorem 2.2 and the following paragraph, Theorem 6.5, and §8.2 supply the shape, specialization, marginal and conjecture. The Lean target uses Mathlib finite cardinality and determinants. The separate solution imports the pinned TrureTuring theorem.",
+        "domains": "F is an arbitrary finite field. N and the indices are natural numbers, S and Z are finite sets of such indices, and a sample assigns field values to the first 2N−1 complete homogeneous generators.",
+        "evidence": {
+          "audit_sha256": "a0e46d71fb6d1a0b1460d746d62cdbdeacb20e9a3d8a96fdca865a73f681da3c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "094adf4401a0dbb0c0eccbcc573f963d91c75f0e0a5e5eb96ee4f7865eadd383"
+        },
+        "nonvacuity": "Finite fields have q at least two. The positive singleton with N equal to one is admissible, and either status at this index occurs by choosing h₁ equal to zero or to one.",
+        "preparer": "site-publication-1fa827592e9dbcfeb2afc97445ff286f472bd6ec",
+        "reviewer": "site-review-oivX63oVt5rtcDSeOiJKQC1scCatNsxj6cXAktNxEMo",
+        "source_sha256": "b4b40e030c56e494783b3eed2fa471110eab17cc057fee865af594235768e3b6",
+        "target_digest": "548a8cfd6342aff21c785db501762c4c06fdf10f3d8aa32909d821cbe678769b"
+      },
       "source": {
         "authors": [
           "Ben Anzis",
@@ -39,7 +63,7 @@
         "revision": "1fa827592e9dbcfeb2afc97445ff286f472bd6ec",
         "sha256": "b4b40e030c56e494783b3eed2fa471110eab17cc057fee865af594235768e3b6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "548a8cfd6342aff21c785db501762c4c06fdf10f3d8aa32909d821cbe678769b"
     }
   }

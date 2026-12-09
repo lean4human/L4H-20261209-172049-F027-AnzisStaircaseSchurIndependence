@@ -1,0 +1,104 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite field $F$ of cardinality $q$, every positive integer $N$, and every pair $Z\\subseteq S\\subseteq\\{1,\\ldots,N\\}$ with all indices in $S$ of the same parity, prove",
+      "id": "finite-field-and-selection",
+      "lean_fragment": "∀ (F : Type u) [Field F] [Fintype F] (N : ℕ) (S Z : Finset ℕ) (parity : Fin 2),\n    1 ≤ N → Z ⊆ S → (∀ k ∈ S, 1 ≤ k ∧ k ≤ N ∧ k % 2 = parity.val) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use a single shared tuple $h=(h_1,\\ldots,h_{2N-1})$ for all the selected sizes. Its coordinates are the images of the complete homogeneous symmetric functions under the same specialization to $F$. Set $h_0=1$ and $h_j=0$ for $j<0$.",
+      "id": "shared-homogeneous-coordinates",
+      "lean_fragment": "def AnzisStaircaseSchurIndependence.coefficient {F : Type u} [Field F] {N : ℕ}\n    (h : Fin (2 * N - 1) → F) (j : ℤ) : F :=\n  if j = 0 then 1\n  else if hj : 0 < j ∧ j.toNat ≤ 2 * N - 1 then\n    h ⟨j.toNat - 1, by omega⟩\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge1$, the staircase partition is $\\delta_k=(k,k-1,\\ldots,1)$. Use a single shared tuple $h=(h_1,\\ldots,h_{2N-1})$ for all the selected sizes. Its coordinates are the images of the complete homogeneous symmetric functions under the same specialization to $F$. Set $h_0=1$ and $h_j=0$ for $j<0$. The specialized Schur function $s_{\\delta_k}$ is the Jacobi–Trudi determinant\n\n$$\nJ_k(h)=\\det\\bigl(h_{k+1-2i+j}\\bigr)_{1\\le i,j\\le k}.\n$$\n\nFor $k\\le N$, the largest index used is $2k-1\\le 2N-1$. The selection $S$ may be empty.",
+      "id": "staircase-jacobi-trudi",
+      "lean_fragment": "def AnzisStaircaseSchurIndependence.staircaseDet {F : Type u} [Field F] (h : ℤ → F) (k : ℕ) : F :=\n  (Matrix.of fun i j : Fin k => h ((k : ℤ) - 2 * (i.val : ℤ) + j.val)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\bigl\\{h\\in F^{2N-1}:\\ \\forall k\\in S,\\ J_k(h)=0\\iff k\\in Z\\bigr\\}\n=q^{2N-1-|S|}(q-1)^{|S|-|Z|}.\n$$",
+      "id": "exact-pattern-count",
+      "lean_fragment": "Fintype.card {h : Fin (2 * N - 1) → F //\n      ∀ k ∈ S, AnzisStaircaseSchurIndependence.staircaseDet\n        (AnzisStaircaseSchurIndependence.coefficient h) k = 0 ↔ k ∈ Z} =\n    Fintype.card F ^ (2 * N - 1 - S.card) * (Fintype.card F - 1) ^ (S.card - Z.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With a uniform choice of the common tuple $h$, the formula is equivalent to joint probability $(1/q)^{|Z|}(1-1/q)^{|S|-|Z|}$ for the indicated zero and nonzero events. Thus the odd-indexed family and the even-indexed family each consist of mutually independent vanishing events.",
+      "id": "probability-and-independence",
+      "lean_fragment": "∀ k ∈ S, AnzisStaircaseSchurIndependence.staircaseDet\n        (AnzisStaircaseSchurIndependence.coefficient h) k = 0 ↔ k ∈ Z} =\n    Fintype.card F ^ (2 * N - 1 - S.card) * (Fintype.card F - 1) ^ (S.card - Z.card)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1fa827592e9dbcfeb2afc97445ff286f472bd6ec",
+  "reading": {
+    "en": {
+      "contribution": "The finite counting statement determines the full joint law of the zero indicators for every finite selection from either parity over every finite field.",
+      "credit": "Ben Anzis, Shuli Chen, Yibo Gao, Jesse Kim, Zhaoqi Li, and Rebecca Patrias state Conjecture 8.7 in §8.2 of arXiv:1611.00216v1. TrureTuring contributors prove its finite counting form in the fixed declaration joint_pattern_card.",
+      "motivation": "Anzis and coauthors determine the vanishing probability of a single staircase Schur function and prove independence for some pairs. They ask whether each parity family has mutual independence under a shared finite-field specialization.",
+      "statement": "Prove Conjecture 8.7 in its finite counting form. For every finite field $F$ of cardinality $q$, every positive integer $N$, and every pair $Z\\subseteq S\\subseteq\\{1,\\ldots,N\\}$ with all indices in $S$ of the same parity, prove\n\n$$\n\\#\\bigl\\{h\\in F^{2N-1}:\\ \\forall k\\in S,\\ J_k(h)=0\\iff k\\in Z\\bigr\\}\n=q^{2N-1-|S|}(q-1)^{|S|-|Z|}.\n$$\n\nWith a uniform choice of the common tuple $h$, the formula is equivalent to joint probability $(1/q)^{|Z|}(1-1/q)^{|S|-|Z|}$ for the indicated zero and nonzero events. Thus the odd-indexed family and the even-indexed family each consist of mutually independent vanishing events.",
+      "title": "Anzis et al. Conjecture 8.7 on the mutual independence of staircase Schur vanishing"
+    },
+    "zh": {
+      "contribution": "精确计数给出任意有限域上每个同奇偶性有限选集的零值指标联合分布，包括每种零值和非零值的组合。",
+      "credit": "Ben Anzis、Shuli Chen、Yibo Gao、Jesse Kim、Zhaoqi Li 和 Rebecca Patrias 在 arXiv:1611.00216v1 第 8.2 节提出猜想 8.7。TrureTuring 贡献者的固定声明 joint_pattern_card 给出其有限计数形式的证明。",
+      "motivation": "Anzis 等人求出单个阶梯分拆 Schur 函数特化后的零值概率，并证明了部分配对的独立性。猜想 8.7 询问在同一有限域特化下，奇数阶与偶数阶两族是否各自相互独立。",
+      "statement": "证明猜想 8.7 的有限计数形式。对任意基数为 $q$ 的有限域 $F$、任意正整数 $N$ 以及任意满足 $Z\\subseteq S\\subseteq\\{1,\\ldots,N\\}$ 的集合 $Z,S$，若 $S$ 中的指标奇偶性相同，则证明\n\n$$\n\\#\\bigl\\{h\\in F^{2N-1}:\\ \\forall k\\in S,\\ J_k(h)=0\\iff k\\in Z\\bigr\\}\n=q^{2N-1-|S|}(q-1)^{|S|-|Z|}.\n$$\n\n在共享元组 $h$ 上均匀抽样时，等式等价于所规定零值和非零事件的联合概率为 $(1/q)^{|Z|}(1-1/q)^{|S|-|Z|}$。因此，在奇数指标族和偶数指标族中，各族的零值事件分别相互独立。",
+      "title": "Anzis 等人的猜想 8.7：阶梯分拆 Schur 函数零值事件的相互独立性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172049-F027-AnzisStaircaseSchurIndependence",
+  "review_scope": {
+    "boundary_cases": "The empty selection and both extreme choices of Z are included. At N equal to one, the odd singleton uses J₁(h)=h₁. The exponent subtractions have ordered operands by the subset and range conditions.",
+    "correspondence": {
+      "conclusion": "For all such choices the number of tuples whose determinants vanish exactly on Z within S is q^(2N−1−|S|) times (q−1)^(|S|−|Z|).",
+      "correspondence": "The one-based Jacobi–Trudi entry index k+1−2i+j becomes k−2i+j in Lean. Dividing the count by q^(2N−1) gives the product of the marginals for all zero and nonzero events. Theorem 6.5 yields the reverse implication from mutual independence to this exact count.",
+      "definitions": "Use the staircase of length k and the Jacobi–Trudi determinant on the images of the complete homogeneous generators from one shared tuple. Positive indices use the sampled values, index zero gives one, and negative indices give zero.",
+      "hypotheses": "Take any finite field, positive N, and Z contained in S. Every k in S is positive, at most N, and of the chosen parity. Every finite family of one parity fits in such a prefix.",
+      "reviewer": "site-review-oivX63oVt5rtcDSeOiJKQC1scCatNsxj6cXAktNxEMo",
+      "scope": "The target covers every finite subfamily of either parity of ordinary staircases. The paper contributes the conjecture, marginal and partial independence results, and the fixed TrureTuring declaration contributes the general counting proof.",
+      "source_statement": "In arXiv:1611.00216v1, §8.2, page 32, Conjecture 8.7 asserts set-wise independence for the odd staircase family and for the even staircase family. Section 8 and the preceding results concern Schur vanishing events."
+    },
+    "dependencies": "Definition 2.1, Theorem 2.2 and the following paragraph, Theorem 6.5, and §8.2 supply the shape, specialization, marginal and conjecture. The Lean target uses Mathlib finite cardinality and determinants. The separate solution imports the pinned TrureTuring theorem.",
+    "domains": "F is an arbitrary finite field. N and the indices are natural numbers, S and Z are finite sets of such indices, and a sample assigns field values to the first 2N−1 complete homogeneous generators.",
+    "nonvacuity": "Finite fields have q at least two. The positive singleton with N equal to one is admissible, and either status at this index occurs by choosing h₁ equal to zero or to one.",
+    "preparer": "site-publication-1fa827592e9dbcfeb2afc97445ff286f472bd6ec",
+    "reviewer": "site-review-oivX63oVt5rtcDSeOiJKQC1scCatNsxj6cXAktNxEMo",
+    "source_sha256": "b4b40e030c56e494783b3eed2fa471110eab17cc057fee865af594235768e3b6",
+    "target_digest": "548a8cfd6342aff21c785db501762c4c06fdf10f3d8aa32909d821cbe678769b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ben Anzis",
+      "Shuli Chen",
+      "Yibo Gao",
+      "Jesse Kim",
+      "Zhaoqi Li",
+      "Rebecca Patrias"
+    ],
+    "locator": "§8.2, Conjecture 8.7, printed and PDF p. 32. Staircase notation is on p. 31, and the specialization and Jacobi–Trudi identity are in §2, Theorem 2.2 and the paragraph immediately following it, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Anzis, Chen, Gao, Kim, Li, and Patrias pose Conjecture 8.7 after proving the marginal (Theorem 6.5) and independence for pairs of sizes two apart (Corollary 8.5). The cited fixed TrureTuring declaration proves the exact joint pattern count for every finite selection within either parity.",
+    "revision": "1fa827592e9dbcfeb2afc97445ff286f472bd6ec",
+    "sha256": "b4b40e030c56e494783b3eed2fa471110eab17cc057fee865af594235768e3b6"
+  },
+  "source_digest": "b4b40e030c56e494783b3eed2fa471110eab17cc057fee865af594235768e3b6",
+  "sources": {
+    "README.md": {
+      "sha256": "b4b40e030c56e494783b3eed2fa471110eab17cc057fee865af594235768e3b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.NonsingularInverse\nimport Mathlib.LinearAlgebra.Matrix.Block\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.Fintype.Sum\nimport Mathlib.Tactic.Ring\n\nuniverse u\n\n/- The coefficient and determinant definitions follow TrureTuring's\nD5/S3/Combinatorics/Hankel/StaircaseSchurIndependence.lean at\n0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. -/\n\n/-- The values of the complete homogeneous generators from one common finite sample. -/\ndef AnzisStaircaseSchurIndependence.coefficient {F : Type u} [Field F] {N : ℕ}\n    (h : Fin (2 * N - 1) → F) (j : ℤ) : F :=\n  if j = 0 then 1\n  else if hj : 0 < j ∧ j.toNat ≤ 2 * N - 1 then\n    h ⟨j.toNat - 1, by omega⟩\n  else 0\n\n/-- Jacobi–Trudi determinant of the staircase partition of length k. -/\ndef AnzisStaircaseSchurIndependence.staircaseDet {F : Type u} [Field F] (h : ℤ → F) (k : ℕ) : F :=\n  (Matrix.of fun i j : Fin k => h ((k : ℤ) - 2 * (i.val : ℤ) + j.val)).det\n\nopen scoped Classical in\n/-- Anzis et al., Conjecture 8.7, expressed as the count of each zero/nonzero pattern. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (F : Type u) [Field F] [Fintype F] (N : ℕ) (S Z : Finset ℕ) (parity : Fin 2),\n    1 ≤ N → Z ⊆ S → (∀ k ∈ S, 1 ≤ k ∧ k ≤ N ∧ k % 2 = parity.val) →\n    Fintype.card {h : Fin (2 * N - 1) → F //\n      ∀ k ∈ S, AnzisStaircaseSchurIndependence.staircaseDet\n        (AnzisStaircaseSchurIndependence.coefficient h) k = 0 ↔ k ∈ Z} =\n    Fintype.card F ^ (2 * N - 1 - S.card) * (Fintype.card F - 1) ^ (S.card - Z.card)\n",
+    "state": "preparing",
+    "target_digest": "548a8cfd6342aff21c785db501762c4c06fdf10f3d8aa32909d821cbe678769b"
+  },
+  "target_id": "proposition"
+}

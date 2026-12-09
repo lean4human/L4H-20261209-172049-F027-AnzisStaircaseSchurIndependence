@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "S and Z can both be empty. When N is one, S can contain size one for odd parity and only the empty selection is available for even parity.",
+      "clause": "finite-field-and-selection",
+      "conclusion": "The ensuing cardinality equality holds for every admitted choice of F, N, S, Z and parity, so each of the two staircase families is covered at every finite size.",
+      "definitions": "The cardinality of F is q. Fin 2 with the remainder modulo two distinguishes the even and odd index families, with each instance using one fixed parity.",
+      "dependencies": "Field F supplies field operations and Fintype F supplies q and finiteness of the sample. The range and parity predicates refer only to natural numbers and finite sets.",
+      "hypotheses": "The explicit conditions 1 ≤ N and Z ⊆ S accompany the requirement that each member of S lies in the interval from 1 to N and has the selected parity.",
+      "nonvacuity": "For any finite field, N equal to one, odd parity and S equal to the singleton containing one satisfy the index conditions. Both subsets Z of that singleton are allowed.",
+      "quantifiers": "The binders range over every finite field, every natural number N, both finite sets, and either choice in Fin 2. Taking N at least the maximum selected size covers every finite subfamily from the paper.",
+      "scope_and_credit": "The two parity families are those named by the six authors in Conjecture 8.7 on page 32. The positive finite bound implements quantification over their finite subfamilies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient function returns zero beyond the sampled length to make it total. Such indices are unreachable by a selected determinant, whose largest index is 2k−1.",
+      "clause": "shared-homogeneous-coordinates",
+      "conclusion": "Every determinant reads the same specialized complete homogeneous generators. The domain of the sample consists of all functions from the finite coordinate set into F.",
+      "definitions": "For a positive index j in the sampled range, Lean uses position j minus one in Fin (2 * N - 1). Index zero gives the field unit and each negative index gives the field zero.",
+      "dependencies": "The Jacobi–Trudi identity and the paragraph after Theorem 2.2 on page 4 describe the same specialization and the constants for indices that are zero or negative.",
+      "hypotheses": "The target takes N positive and all evaluated sizes at most N. These bounds ensure that every positive index requested by a chosen determinant is available in the tuple.",
+      "nonvacuity": "Page 3 identifies the positive-index generators as an algebraic basis. Every choice on the finite prefix is possible, including assignments with all coordinates zero or with only the first coordinate nonzero.",
+      "quantifiers": "For each N and each shared tuple, coefficient assigns a field value to every integer index. All chosen determinants evaluate this very same coefficient function.",
+      "scope_and_credit": "The paper uses uniform specialization of the generators. Lean encodes its finite projection, keeping the dependence among the selected events that comes from sharing coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With k equal to one the matrix is the single entry h₁. For larger sizes, integer indexing allows the prescribed constants at zero and negative indices.",
+      "clause": "staircase-jacobi-trudi",
+      "conclusion": "The determinant of the specified matrix is exactly the specialized Schur function of the staircase, with vanishing expressed by equality to the zero of F.",
+      "definitions": "The ith part of δₖ is k+1−i in one-based indexing. The entry h at λᵢ−i+j is therefore h at k+1−2i+j, which becomes k−2i+j with both indices zero-based.",
+      "dependencies": "Theorem 2.2 on page 4 gives the complete homogeneous Jacobi–Trudi determinant. Definition 2.1 on page 3 and §8.2 on page 31 give the staircase shape and notation.",
+      "hypotheses": "The staircase shape has k positive parts. The selected size satisfies 1 ≤ k ≤ N, so the largest positive index, attained at row 1 and column k, is 2k−1 ≤ 2N−1.",
+      "nonvacuity": "The size-one determinant varies with h₁ and yields zero at h₁ equal to zero and a nonzero determinant at h₁ equal to one in every finite field.",
+      "quantifiers": "Each selected positive size k gives a square matrix indexed by Fin k in both directions. The manuscript expresses the same row and column range as 1 through k.",
+      "scope_and_credit": "The Lean determinant encodes the Jacobi–Trudi specialization for ordinary staircases in Conjecture 8.7. The 2-staircases of Conjecture 10.1 correspond to a different shape.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With S empty the condition holds on every tuple and the count is q^(2N−1). With Z equal to S the exponent on q−1 is zero, and with Z empty every selected determinant must be nonzero.",
+      "clause": "exact-pattern-count",
+      "conclusion": "The equality asserts the cardinality q^(2N−1−|S|) times (q−1)^(|S|−|Z|), with base q for the free-coordinate exponent and base q−1 for the selected nonzero events.",
+      "definitions": "The subtype predicate uses an equivalence between Jₖ(h) being zero and k being in Z. Hence indices in S outside Z impose nonzero conditions, and membership outside S imposes no condition on determinants.",
+      "dependencies": "The subtype is finite because its ambient tuple space is finite and its predicate is decidable classically. The count depends on the frozen coefficient and determinant definitions.",
+      "hypotheses": "Z ⊆ S ensures |Z| ≤ |S|. The selected indices lie between one and N, so |S| ≤ N ≤ 2N−1. Both natural-number subtractions thus express the indicated exponents.",
+      "nonvacuity": "Every finite field has at least two elements, so the proposed count is positive for each admitted pattern. In the singleton N equal to one case the two pattern counts are one and q−1.",
+      "quantifiers": "The subtype ranges over all shared tuples and checks every selected k. The outer quantifier over Z ranges through all subsets of S, with one subset for each possible zero pattern.",
+      "scope_and_credit": "This is the positive statement of the joint law within one parity. The fixed TrureTuring theorem joint_pattern_card at lines 741–746 gives this equality with the same hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty selection the probability and the empty product are both one. The singleton formula agrees with the paper’s marginal for a zero event and its complement.",
+      "clause": "probability-and-independence",
+      "conclusion": "The prescribed-pattern probabilities factor as the product of their marginals, which implies mutual independence. Conversely, mutual independence of the zero events gives the product for each pattern obtained by taking the complements at the prescribed nonzero indices. Multiplying by the sample cardinality then gives the same count.",
+      "definitions": "The ambient finite sample has q^(2N−1) equally likely tuples. Dividing the count by this sample size gives the product with one factor 1/q per zero event and one factor 1−1/q per nonzero event.",
+      "dependencies": "The paper’s generator specialization fixes the sample law. Theorem 6.5 fixes the marginals for the equivalence, and the Lean target directly expresses the finite cardinality form.",
+      "hypotheses": "The common finite prefix has the uniform distribution of the corresponding coordinates in the paper. Theorem 6.5 gives the marginal probability 1/q for each staircase size.",
+      "nonvacuity": "For q at least two each of the two marginal probabilities is positive. Every finite nonempty selection of either parity fits the required bound for some positive N.",
+      "quantifiers": "Mutual independence concerns every finite selection inside either parity. For each selection, the equality gives the probability of every assignment of zero and nonzero statuses.",
+      "scope_and_credit": "Conjecture 8.7 is the authors’ mutual independence claim, following Corollaries 8.5 and 8.6. The count is the equivalent formulation established by the cited TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "094adf4401a0dbb0c0eccbcc573f963d91c75f0e0a5e5eb96ee4f7865eadd383",
+  "repository": "lean4human/L4H-20261209-172049-F027-AnzisStaircaseSchurIndependence",
+  "reviewer_operation": "site-review-oivX63oVt5rtcDSeOiJKQC1scCatNsxj6cXAktNxEMo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 32 of arXiv:1611.00216v1 states mutual independence for the odd and even staircase families separately, in the context of Schur vanishing. Pages 3–4 and 31 identify the staircase, the shared uniform specialization, and the Jacobi–Trudi entries. Page 19 gives each marginal as 1/q. The bound N covers any finite subfamily of either parity, and the subset Z represents each assignment of zero and nonzero events. The count and the factorized probabilities imply each other on the uniform finite sample, so the frozen proposition includes the complete conjecture.",
+  "source_digest": "b4b40e030c56e494783b3eed2fa471110eab17cc057fee865af594235768e3b6",
+  "target_id": "proposition"
+}
